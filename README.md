@@ -6,6 +6,8 @@ One such contract is the next-day forward for PJM peak power traded on ICE (Inte
 
 The short answer is yes, but only with a selective strategy. The forward has been priced above day-ahead by about \$0.74/MWh on average, a premium that trading costs nearly erase. A ridge-regression forecast that sells only on days with a large expected premium turns it into an out-of-sample **Sharpe ratio of 1.14** and an **annual return on capital of about 23%** over 2020–2025, net of costs.
 
+![Cumulative profit: ridge rule vs selling every day](figures/headline_pnl.png)
+
 ## Background
 
 **Two prices for the same hour.** PJM runs two wholesale markets for each hour of electricity, where generators, utilities and traders buy and sell power:
@@ -208,6 +210,7 @@ python scripts/04_walk_forward.py    # ~15 s on 2 cores (most of it the MLP); --
 python scripts/05_evaluate.py        # writes results/
 python scripts/06_figures.py         # writes figures/cumulative_pnl.png
 python scripts/07_premium_figure.py  # writes figures/premium.png and results/premium_robustness.csv
+python scripts/08_headline_figure.py # writes figures/headline_pnl.png
 pytest tests
 ```
 
